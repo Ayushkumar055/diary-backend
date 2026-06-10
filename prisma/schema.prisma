@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Student {
+  id         Int          @id @default(autoincrement())
+  name       String
+  email      String       @unique
+  password   String
+  created_at DateTime     @default(now())
+  last_login DateTime?
+
+  entries    DiaryEntry[]
+}
+
+model DiaryEntry {
+  entry_id   Int      @id @default(autoincrement())
+  student_id Int
+  title      String
+  content    String
+  mood       String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  isDeleted  Boolean  @default(false)
+
+  student    Student  @relation(fields: [student_id], references: [id])
+}
