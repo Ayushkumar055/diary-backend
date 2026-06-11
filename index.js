@@ -11,8 +11,8 @@ app.get("/", async (req, res) => {
 
   return res.send(
     allStudentCount
-      ? `Bhai accha product hai! Total students: ${allStudentCount}, Total diary entries: ${allEntryCount}`
-      : `Bekar product. Koi student nhi hai, band krdo ye dairy!`,
+      ? `Bhai accha product hai! Total students: ${allStudentCount}, Total College Diary entries: ${allEntryCount}`
+      : `Bekar product. Koi student nhi hai, band krdo ye College Diary!`,
   );
 });
 
@@ -67,7 +67,7 @@ app.post("/login", async (req, res) => {
   }
 
   return res.status(200).json({
-    message: `Welcome back ${student.name}! 🎉`,
+    message: `Welcome back ${student.name}! College Diary mein aapka swagat hai 🎉`,
     student,
   });
 });
@@ -86,7 +86,7 @@ app.post("/register", async (req, res) => {
   });
 
   return res.status(201).json({
-    message: `Welcome ${student.name}! Registration ho gaya 🎉`,
+    message: `Welcome ${student.name}! College Diary mein registration ho gaya 🎉`,
     student,
   });
 });
@@ -110,9 +110,9 @@ app.delete("/entries/:id", async (req, res) => {
     data: { isDeleted: true },
   });
 
-  return res.status(200).json({ message: "Entry soft delete ho gayi! 🗑️" });
+  return res.status(200).json({ message: "College Diary entry soft delete ho gayi! 🗑️" });
 });
 
 app.listen(3000, () => {
-  console.log("Student Diary server is running on port 3000");
+  console.log("College Diary server is running on port 3000");
 });
